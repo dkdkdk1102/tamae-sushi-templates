@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- MOCK / T2 インバウンド体験支援：QRガイド・マナー・翻訳サポート Guide -->
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ご利用ガイド Guide｜鮨 みなと SUSHI MINATO</title>
+<meta name="description" content="鮨 みなとのご利用ガイド。テーブルのQRで英語メニューを表示、定型フレーズ（日英＋ローマ字）、翻訳サポートの使い方まで。Scan, speak, and enjoy.">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:title" content="ご利用ガイド Guide｜鮨 みなと SUSHI MINATO">
+<meta property="og:description" content="鮨 みなとのご利用ガイド。テーブルのQRで英語メニューを表示、定型フレーズ（日英＋ローマ字）、翻訳サポートの使い方まで。Scan, speak, and enjoy.">
+<meta property="og:image" content="../assets/inbound-guide.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="t-inbound">
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__name serif">鮨 みなと</span><span class="brand__tag">Sushi Minato · Kanazawa</span></a>
+    <input type="checkbox" id="navmenu" class="nav-cb" aria-hidden="true">
+    <nav class="nav">
+      <a href="index.html"><span class="i18n-ja">トップ</span><span class="i18n-en">Home</span></a>
+      <a href="first-visit.html"><span class="i18n-ja">はじめての方へ</span><span class="i18n-en">First Visit</span></a>
+      <a href="menu.html"><span class="i18n-ja">お品書き</span><span class="i18n-en">Menu</span></a>
+      <a href="guide.html" aria-current="page"><span class="i18n-ja">ご利用ガイド</span><span class="i18n-en">Guide</span></a>
+      <a href="access.html"><span class="i18n-ja">アクセス</span><span class="i18n-en">Access</span></a>
+    </nav>
+    <div class="header-actions">
+      <label for="navmenu" class="nav-toggle" aria-label="メニュー">☰</label>
+      <div class="lang-switch"><button data-l="ja" class="active" aria-pressed="true" onclick="setLang('ja')"><span>日本語</span></button><button data-l="en" aria-pressed="false" onclick="setLang('en')"><span>EN</span></button></div>
+      <a class="btn btn--gold" href="tel:0760000002">☎ <span class="i18n-ja">ご予約</span><span class="i18n-en">Reserve</span> 076-000-0002</a>
+      <a class="btn btn--book btn--sm" href="access.html#reserve"><span class="i18n-ja">ネットで予約</span><span class="i18n-en">Book online</span></a>
+    </div>
+  </div>
+</header>
+
+<section class="hero hero--sub" id="main">
+  <img class="hero__media" src="../assets/inbound-guide.png" alt="ご利用ガイド Guide">
+  <div class="hero__overlay"></div>
+  <div class="hero__inner">
+    <p class="hero__eyebrow"><span class="i18n-ja">ご利用ガイド</span><span class="i18n-en">Guide</span></p>
+    <h1 class="hero__title serif"><span class="i18n-ja">スマホひとつで、<br>会話も注文も。</span><span class="i18n-en">Your phone is<br>all you need.</span></h1>
+    <p class="hero__lead"><span class="i18n-ja">QRで英語メニュー。定型フレーズで会話。翻訳サポートで細かな相談も。困らない仕組みを、ひとつにまとめました。</span><span class="i18n-en">English menu by QR, useful phrases for conversation, and translation support for the details. Everything you need, in one place.</span></p>
+  </div>
+</section>
+
+<div class="wrap"><nav class="crumbs"><a href="index.html"><span class="i18n-ja">トップ</span><span class="i18n-en">Home</span></a> ／ <span class="i18n-ja">ご利用ガイド</span><span class="i18n-en">Guide</span></nav></div>
+
+<!-- QR CARDS -->
+<section class="section section--sm">
+  <div class="wrap">
+    <div class="section-head center"><p class="eyebrow"><span class="i18n-ja">QRガイド</span><span class="i18n-en">QR Guide</span></p><h2><span class="i18n-ja">テーブルのQRで、すぐ開く。</span><span class="i18n-en">Scan the table QR to open it.</span></h2><p><span class="i18n-ja">スマホのカメラをかざすだけ。アプリのインストールは不要です。</span><span class="i18n-en">Just point your camera — no app installation needed.</span></p></div>
+    <div class="grid-3">
+      <div class="qr-card">
+        <h3 class="serif" style="font-size:20px"><span class="i18n-ja">英語メニュー</span><span class="i18n-en">English Menu</span></h3>
+        <div class="qr-visual" role="img" aria-label="QR code menu"></div>
+        <p style="color:var(--muted);font-size:13.5px"><span class="i18n-ja">全ネタとコースを英語で。写真と価格つき。</span><span class="i18n-en">All items and courses in English, with photos and prices.</span></p>
+      </div>
+      <div class="qr-card">
+        <h3 class="serif" style="font-size:20px"><span class="i18n-ja">アレルギー情報</span><span class="i18n-en">Allergy Info</span></h3>
+        <div class="qr-visual" role="img" aria-label="QR code allergy"></div>
+        <p style="color:var(--muted);font-size:13.5px"><span class="i18n-ja">主要アレルゲンをネタごとに確認できます。</span><span class="i18n-en">Check major allergens for each item.</span></p>
+      </div>
+      <div class="qr-card">
+        <h3 class="serif" style="font-size:20px"><span class="i18n-ja">注文の仕方</span><span class="i18n-en">How to Order</span></h3>
+        <div class="qr-visual" role="img" aria-label="QR code how to order"></div>
+        <p style="color:var(--muted);font-size:13.5px"><span class="i18n-ja">ローマ字の注文表と発音ガイドを表示。</span><span class="i18n-en">Opens the romaji order card and pronunciation guide.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USEFUL PHRASES -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow"><span class="i18n-ja">定型フレーズ</span><span class="i18n-en">Useful Phrases</span></p><h2><span class="i18n-ja">この一言で、ぐっと伝わる。</span><span class="i18n-en">One phrase makes all the difference.</span></h2><p><span class="i18n-ja">そのまま読み上げるか、画面を見せてください。</span><span class="i18n-en">Read it aloud, or just show the screen.</span></p></div>
+    <div class="phrase-grid">
+      <div class="phrase"><b>おすすめは？</b><span class="i18n-ja">英：What do you recommend?<br>発音：O-su-su-me wa?</span><span class="i18n-en">EN: What do you recommend?<br>Say: "O-su-su-me wa?"</span></div>
+      <div class="phrase"><b>お会計お願いします</b><span class="i18n-ja">英：Check, please.<br>発音：O-kaikei o-negai-shimasu</span><span class="i18n-en">EN: Check, please.<br>Say: "O-kaikei o-negai-shimasu"</span></div>
+      <div class="phrase"><b>アレルギーがあります</b><span class="i18n-ja">英：I have an allergy.<br>発音：A-re-ru-gi- ga a-ri-ma-su</span><span class="i18n-en">EN: I have an allergy.<br>Say: "A-re-ru-gi ga a-ri-ma-su"</span></div>
+      <div class="phrase"><b>わさび抜きで</b><span class="i18n-ja">英：No wasabi, please.<br>発音：Sa-bi-nu-ki de</span><span class="i18n-en">EN: No wasabi, please.<br>Say: "Sa-bi-nu-ki de"</span></div>
+      <div class="phrase"><b>おまかせで</b><span class="i18n-ja">英：Chef's choice, please.<br>発音：O-ma-ka-se de</span><span class="i18n-en">EN: Chef's choice, please.<br>Say: "O-ma-ka-se de"</span></div>
+      <div class="phrase"><b>これは何ですか？</b><span class="i18n-ja">英：What is this?<br>発音：Ko-re wa nan desu ka?</span><span class="i18n-en">EN: What is this?<br>Say: "Ko-re wa nan desu ka?"</span></div>
+      <div class="phrase"><b>もう一つください</b><span class="i18n-ja">英：One more, please.<br>発音：Mo- hi-to-tsu ku-da-sai</span><span class="i18n-en">EN: One more, please.<br>Say: "Mo hitotsu kudasai"</span></div>
+      <div class="phrase"><b>とても美味しい！</b><span class="i18n-ja">英：It's delicious!<br>発音：To-te-mo o-i-shi-i!</span><span class="i18n-en">EN: It's delicious!<br>Say: "Totemo oishii!"</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ALLERGY / DIETARY -->
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="section-head center"><p class="eyebrow"><span class="i18n-ja">食事の制限・アレルギー</span><span class="i18n-en">Dietary &amp; Allergy</span></p><h2><span class="i18n-ja">安心して食べていただくために。</span><span class="i18n-en">So you can eat with confidence.</span></h2></div>
+    <div class="feature-grid">
+      <div class="feature"><div class="ic">🦐</div><h3 class="serif"><span class="i18n-ja">アレルゲン表示</span><span class="i18n-en">Allergen labels</span></h3><p><span class="i18n-ja">えび・かに・卵など主要アレルゲンをメニューに明記しています。</span><span class="i18n-en">Major allergens such as shrimp, crab and egg are labeled on the menu.</span></p></div>
+      <div class="feature"><div class="ic">🥬</div><h3 class="serif"><span class="i18n-ja">ベジタリアン</span><span class="i18n-en">Vegetarian</span></h3><p><span class="i18n-ja">きゅうり巻・玉子・野菜の小鉢など、お肉や魚を使わない一品も。</span><span class="i18n-en">Cucumber rolls, tamago and vegetable sides — meat/fish-free options available.</span></p></div>
+      <div class="feature"><div class="ic">🌶️</div><h3 class="serif"><span class="i18n-ja">辛さ調整</span><span class="i18n-en">Spice level</span></h3><p><span class="i18n-ja">わさび抜き（Sabi-nuki）はいつでも対応します。お気軽にどうぞ。</span><span class="i18n-en">No-wasabi (Sabi-nuki) is always available. Just ask.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSLATION SUPPORT (steps) -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head center"><p class="eyebrow"><span class="i18n-ja">翻訳サポート</span><span class="i18n-en">Translation Support</span></p><h2><span class="i18n-ja">細かな相談も、これで伝わる。</span><span class="i18n-en">Even the details get across.</span></h2><p><span class="i18n-ja">タブレットの翻訳ツールで、スタッフとリアルタイムにやりとりできます。</span><span class="i18n-en">Use our tablet translator to chat with staff in real time.</span></p></div>
+    <div class="steps">
+      <div class="step"><div class="step__num"></div><h3 class="serif"><span class="i18n-ja">スタッフに頼む</span><span class="i18n-en">Ask a staff</span></h3><p><span class="i18n-ja">"Translate, please" と一言。翻訳タブレットをお持ちします。</span><span class="i18n-en">Just say "Translate, please" and we bring a tablet.</span></p></div>
+      <div class="step"><div class="step__num"></div><h3 class="serif"><span class="i18n-ja">言語を選ぶ</span><span class="i18n-en">Pick a language</span></h3><p><span class="i18n-ja">英語のほか、多言語に対応。画面から選べます。</span><span class="i18n-en">English and other languages available — select on screen.</span></p></div>
+      <div class="step"><div class="step__num"></div><h3 class="serif"><span class="i18n-ja">話す・打つ</span><span class="i18n-en">Speak or type</span></h3><p><span class="i18n-ja">話しかけるか入力。その場で双方向に翻訳します。</span><span class="i18n-en">Speak or type; it translates both ways instantly.</span></p></div>
+      <div class="step"><div class="step__num"></div><h3 class="serif"><span class="i18n-ja">確認する</span><span class="i18n-en">Confirm</span></h3><p><span class="i18n-ja">画面で内容を確認。アレルギーや希望も安心して伝えられます。</span><span class="i18n-en">Check on screen — share allergies and requests with confidence.</span></p></div>
+    </div>
+    <div class="notice" style="margin-top:30px">
+      <span class="i18n-ja"><strong>うまく伝わらないときは。</strong>　遠慮なくスタッフを呼んでください。指さし・身ぶり・翻訳ツール、どんな方法でも一緒に解決します。</span>
+      <span class="i18n-en"><strong>If communication gets tricky,</strong>　just call a staff member. Pointing, gestures or the translator — we will figure it out together.</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <div class="wrap">
+    <h2 class="serif"><span class="i18n-ja">これで、もう困らない。</span><span class="i18n-en">You are all set.</span></h2>
+    <p><span class="i18n-ja">あとは、おまかせで金沢の鮨を。ご予約はお電話で。</span><span class="i18n-en">Now relax and enjoy Kanazawa sushi, omakase style. Reserve by phone.</span></p>
+    <div class="hero__cta"><a class="btn btn--gold btn--lg" href="tel:0760000002">☎ 076-000-0002</a><a class="btn btn--book btn--lg" href="access.html#reserve"><span class="i18n-ja">ネットで予約（24時間）</span><span class="i18n-en">Book online (24h)</span></a><a class="btn btn--ghost btn--lg" href="access.html" style="color:#fff8ec"><span class="i18n-ja">アクセスを見る</span><span class="i18n-en">See Access</span></a></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong>鮨 みなと / SUSHI MINATO</strong>　<span class="i18n-ja">石川県金沢市港町2-4-6</span><span class="i18n-en">2-4-6 Minatomachi, Kanazawa</span>／076-000-0002</div>
+    <div>
+      <a href="index.html"><span class="i18n-ja">トップ</span><span class="i18n-en">Home</span></a> /
+      <a href="first-visit.html"><span class="i18n-ja">はじめての方へ</span><span class="i18n-en">First Visit</span></a> /
+      <a href="menu.html"><span class="i18n-ja">お品書き</span><span class="i18n-en">Menu</span></a> /
+      <a href="guide.html"><span class="i18n-ja">ガイド</span><span class="i18n-en">Guide</span></a> /
+      <a href="access.html"><span class="i18n-ja">アクセス</span><span class="i18n-en">Access</span></a>
+    </div>
+    <div style="opacity:.6">© 鮨 みなと SUSHI MINATO（MOCK） ｜ Powered by タマヱ</div>
+  </div>
+</footer>
+
+<div class="reserve-bar">
+  <div class="rb-tel">076-000-0002<span>11:30–14:00 / 17:00–21:00・<span class="i18n-ja">火曜定休</span><span class="i18n-en">Closed Tue</span></span></div>
+  <a class="btn btn--gold btn--sm" href="tel:0760000002"><span class="i18n-ja">電話で予約</span><span class="i18n-en">Call to Reserve</span></a>
+  <a class="btn btn--book btn--sm" href="access.html#reserve"><span class="i18n-ja">ネットで予約</span><span class="i18n-en">Book online</span></a>
+</div>
+<div class="mock-flag">MOCK / サンプル</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"index.html"},{"@type":"ListItem","position":2,"name":"ご利用ガイド","item":"guide.html"}]}
+</script>
+<script>function setLang(l){document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;document.querySelectorAll('.lang-switch button').forEach(b=>{var on=b.dataset.l===l;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);});}setLang('ja');</script>
+</body>
+</html>

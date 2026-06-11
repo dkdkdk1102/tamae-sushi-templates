@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!-- MOCK / T4 持ち帰り・仕出し：ご注文の流れ -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ご注文の流れ｜鮨 やまと（金沢の折詰・仕出し）</title>
+<meta name="description" content="鮨 やまとのご注文方法。電話・LINE・フォームでの注文、締切（2日前まで）、最少人数、配達範囲、お支払いまでをわかりやすくご案内します。">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:title" content="ご注文の流れ｜鮨 やまと（金沢の折詰・仕出し）">
+<meta property="og:description" content="鮨 やまとのご注文方法。電話・LINE・フォームでの注文、締切（2日前まで）、最少人数、配達範囲、お支払いまでをご案内します。">
+<meta property="og:image" content="../assets/private-room.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="t-takeout">
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__name serif">鮨 やまと</span><span class="brand__tag">Kanazawa Takeout &amp; Catering</span></a>
+    <input type="checkbox" id="navmenu" class="nav-cb" aria-hidden="true">
+    <nav class="nav">
+      <a href="index.html">トップ</a>
+      <a href="products.html">商品一覧</a>
+      <a href="order.html" aria-current="page">ご注文の流れ</a>
+      <a href="access.html">アクセス</a>
+      <a href="faq.html">よくある質問</a>
+    </nav>
+    <div class="header-actions"><label for="navmenu" class="nav-toggle" aria-label="メニュー">☰</label><a class="btn btn--gold" href="tel:0760000004">☎ ご注文 076-000-0004</a><a class="btn btn--book btn--sm" href="order.html">ネットで予約</a></div>
+  </div>
+</header>
+
+<section class="hero hero--sub" id="main">
+  <img class="hero__media" src="../assets/private-room.png" alt="仕出しの受渡し">
+  <div class="hero__overlay"></div>
+  <div class="hero__inner">
+    <p class="hero__eyebrow">HOW TO ORDER</p>
+    <h1 class="hero__title serif">ご注文は、3つの方法で。</h1>
+  </div>
+</section>
+
+<div class="wrap"><nav class="crumbs"><a href="index.html">トップ</a> ／ ご注文の流れ</nav></div>
+
+<!-- 注文方法 -->
+<section class="section section--sm">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">ご注文方法</p><h2>電話・LINE・フォーム、お好きな方法で。</h2><p>はじめての方はお電話がスムーズです。内容が決まっている方はLINE・フォームが便利です。</p></div>
+    <div class="feature-grid">
+      <div class="feature"><div class="ic">☎</div><h3 class="serif">お電話</h3><p>076-000-0004（受付 10:00–20:00／水曜定休）。ご相談・お見積りもこちらで。</p></div>
+      <div class="feature"><div class="ic">💬</div><h3 class="serif">LINE（準備中）</h3><p>友だち追加後、商品・個数・ご利用日時を送信。写真でのご相談もOK。<br><span class="muted" style="font-size:12.5px">※ デモのためリンクは無効です（準備中）</span></p></div>
+      <div class="feature"><div class="ic">📝</div><h3 class="serif">注文フォーム</h3><p>24時間受付。折り返し在庫・締切を確認しご連絡します。下のフォームからどうぞ。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- オンライン予約パネル -->
+<section id="reserve" class="section section--tint">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">ネット予約・お問い合わせ</p><h2>ネットからご注文・ご相談。</h2><p>外部予約サービスへの接続、またはフォームからのご注文に対応予定です。</p></div>
+    <div class="grid-2">
+      <div class="book-online">
+        <h3>ネット予約（24時間受付）</h3>
+        <p>外部予約サービス（TableCheck / OMAKASE 等）に接続予定のデモです。</p>
+        <a class="btn btn--gold" href="#" onclick="return false">空席を確認して予約（デモ）</a>
+        <span class="demo-note">※本番では予約システムに接続。現在は電話 076-000-0004 で承ります。</span>
+      </div>
+      <div class="notice"><strong>お急ぎ・大口・慶弔のご相談は、お電話が確実です。</strong>　ご利用日・人数・お渡し方法（受取／配達）の3点が決まればすぐにお見積りできます。076-000-0004（受付 10:00–20:00／水曜定休）。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 注文フォーム -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">注文フォーム</p><h2>フォームでご注文・お見積り依頼</h2><p>送信後、在庫・締切を確認のうえ折り返しご連絡します。確定は店舗からのご連絡をもって成立します。</p></div>
+    <form class="form-card" action="#" method="post">
+      <div class="form-grid">
+        <div class="field">
+          <label for="f-name">お名前 <span class="req">*</span></label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-tel">電話番号 <span class="req">*</span></label>
+          <input type="tel" id="f-tel" name="tel" autocomplete="tel" required>
+        </div>
+        <div class="field">
+          <label for="f-date">受取・配達日時 <span class="req">*</span></label>
+          <input type="time" id="f-date" name="datetime" required>
+        </div>
+        <div class="field">
+          <label for="f-people">人数（人前） <span class="req">*</span></label>
+          <input type="number" id="f-people" name="people" min="1" value="2" required>
+        </div>
+        <div class="field full">
+          <label for="f-product">ご希望の商品 <span class="req">*</span></label>
+          <select id="f-product" name="product" required>
+            <option value="">選択してください</option>
+            <option value="折詰にぎり">折詰にぎり（お一人さま用）</option>
+            <option value="桶盛り">桶盛り（大皿・3人前〜）</option>
+            <option value="会議・接待用 折詰">会議・接待用 折詰（法人）</option>
+            <option value="お祝い・法事の仕出し">お祝い・法事の仕出し（慶弔）</option>
+            <option value="未定・要相談">未定・ご予算からの相談</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="f-note">ご要望・備考</label>
+          <textarea id="f-note" name="note" placeholder="お渡し方法（受取／配達）、配達先住所、ワサビ抜き・アレルギー、掛紙・領収書のご要望などをご記入ください。"></textarea>
+        </div>
+      </div>
+      <div style="margin-top:18px"><button type="submit" class="btn btn--gold btn--lg">この内容で送信する</button></div>
+      <p class="form-note" style="margin-top:12px">デモ：本番は送信先に接続します。現在この送信は無効です（電話 076-000-0004／LINE でも承ります）。</p>
+    </form>
+  </div>
+</section>
+
+<!-- ステップ -->
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="section-head center"><p class="eyebrow">注文から受取まで</p><h2>ご注文ステップ</h2></div>
+    <div class="steps">
+      <div class="step"><div class="step__num"></div><h3 class="serif">ご注文・ご相談</h3><p>電話／LINE／フォームで、商品・個数・ご利用日時・お渡し方法（受取／配達）をお伝えください。</p></div>
+      <div class="step"><div class="step__num"></div><h3 class="serif">締切までに確定</h3><p>ご利用日の2日前まで（大口20人前〜・慶弔は3日前まで）に内容を確定します。締切後の数量変更はご相談ください。</p></div>
+      <div class="step"><div class="step__num"></div><h3 class="serif">受取／配達</h3><p>店頭受取はご指定時間にお店で。配達は市内中心部へお時間に合わせてお届けします。</p></div>
+      <div class="step"><div class="step__num"></div><h3 class="serif">お支払い</h3><p>現金・各種カード・QR決済。法人は請求書払い（月末締め翌月末払い）も可。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 締切・最少人数・配達範囲 -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">大切なお約束</p><h2>締切・最少人数・配達範囲</h2><p>確実にご用意するため、以下をご確認のうえご注文ください。</p></div>
+    <dl class="info-table">
+      <dt>受付時間</dt><dd>10:00–20:00（水曜定休）。お電話は閉店30分前まで。</dd>
+      <dt>注文締切</dt><dd>ご利用日の<strong>2日前まで</strong>。大口（20人前〜）・慶弔（お祝い／法事）は<strong>3日前まで</strong>。<br>当日・前日でも在庫があればお受けできる場合があります。まずはお電話を。</dd>
+      <dt>最少人数</dt><dd>折詰は<strong>1個から</strong>。桶盛り・法人・慶弔の仕出しは<strong>2人前から</strong>。</dd>
+      <dt>配達範囲</dt><dd>金沢市中心部（店舗から半径約4km：片町・香林坊・武蔵・金沢駅周辺ほか）。<br>エリア外は応相談。詳細は<a href="access.html" style="color:var(--gold-deep);font-weight:700">アクセスページ</a>をご覧ください。</dd>
+      <dt>配達料</dt><dd>合計5,000円以上で無料。5,000円未満は配達料500円。エリア外は別途お見積り。</dd>
+      <dt>キャンセル</dt><dd>前日12:00まで無料。以降は調理状況により50〜100%を申し受けます。</dd>
+      <dt>お支払い</dt><dd>現金・各種クレジットカード・QR決済・電子マネー。法人は請求書払い可。</dd>
+    </dl>
+    <div class="notice" style="margin-top:24px"><strong>お急ぎのご注文について。</strong>　締切を過ぎていても、ネタの在庫があればお受けできることがあります。あきらめずに、まずは 076-000-0004 までお電話ください。</div>
+  </div>
+</section>
+
+<!-- ご注文時にお伝えいただくこと -->
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">スムーズなご注文のために</p><h2>ご注文時にお伝えいただくこと</h2></div>
+    <div class="feature-grid">
+      <div class="feature"><div class="ic">📅</div><h3 class="serif">ご利用日・お時間</h3><p>「いつ・何時に」必要か。受取／配達のどちらか。会場やご自宅の住所も。</p></div>
+      <div class="feature"><div class="ic">👥</div><h3 class="serif">人数・商品・予算</h3><p>何人前・どの商品を。決まっていなければ「ご予算◯円で◯人前」でご提案します。</p></div>
+      <div class="feature"><div class="ic">⚠️</div><h3 class="serif">ご要望・注意点</h3><p>ワサビ抜き、アレルギー、生もの控えめ、掛紙・領収書の要否など。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <div class="wrap">
+    <h2 class="serif">ご注文・ご相談はこちらから。</h2>
+    <p>ご利用日の2日前まで（大口・慶弔は3日前まで）。お電話が確実です。</p>
+    <div class="hero__cta"><a class="btn btn--gold btn--lg" href="tel:0760000004">☎ 076-000-0004</a><a class="btn btn--book btn--lg" href="#reserve">ネットで予約</a><a class="btn btn--ghost btn--lg" href="products.html" style="color:#fff8ec">商品一覧を見る</a></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong>鮨 やまと</strong>　石川県金沢市片町2-4-5／076-000-0004</div>
+    <div><a href="index.html">トップ</a> / <a href="products.html">商品一覧</a> / <a href="access.html">アクセス</a> / <a href="faq.html">FAQ</a></div>
+    <div style="opacity:.6">© 鮨 やまと（MOCK） ｜ Powered by タマヱ</div>
+  </div>
+</footer>
+
+<div class="reserve-bar">
+  <div class="rb-tel">076-000-0004<span>受付 10:00–20:00 / 水曜定休</span></div>
+  <a class="btn btn--gold btn--sm" href="tel:0760000004">電話で予約</a>
+  <a class="btn btn--book btn--sm" href="#reserve">ネットで予約</a>
+</div>
+<div class="mock-flag">MOCK / サンプル</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "トップ", "item": "index.html"},
+    {"@type": "ListItem", "position": 2, "name": "ご注文の流れ", "item": "order.html"}
+  ]
+}
+</script>
+
+</body>
+</html>

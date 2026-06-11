@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<!-- MOCK / Fable 5 ショーケース①「動」：鮨 焔 -HOMURA-（架空店）。単一HTML・外部ライブラリなし -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鮨 焔 -HOMURA-｜金沢・一夜八席の炙り鮨</title>
+<meta name="description" content="炎は、最後のひと仕事。金沢・完全予約制、一夜八席の炙り鮨「焔」。炭火の一瞬を、カウンターで。">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:title" content="鮨 焔 -HOMURA-｜金沢・一夜八席の炙り鮨">
+<meta property="og:description" content="炎は、最後のひと仕事。完全予約制・一夜八席の炙り鮨。">
+<meta property="og:image" content="../assets/omakase-counter.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ================= 鮨 焔 — kinetic showcase ================= */
+:root{
+  --coal:#0b0a09; --soot:#161310; --soot2:#1e1915;
+  --bone:#f3ead9; --mut:rgba(243,234,217,.62);
+  --ember:#ff5a2e; --ember2:#ffb15e; --gold:#d9a45b;
+  --line:rgba(243,234,217,.14);
+  --serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--coal);color:var(--bone);font-family:var(--sans);line-height:1.9;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ember);color:#0b0a09}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.serif{font-family:var(--serif)}
+.wrap{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+:focus-visible{outline:2px solid var(--ember2);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--ember);color:#0b0a09;padding:10px 16px;font-weight:800}
+.skip:focus{left:0}
+
+/* progress bar */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:80;
+  background:linear-gradient(90deg,var(--ember),var(--ember2));box-shadow:0 0 12px rgba(255,90,46,.8)}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:90;background:var(--coal);display:grid;place-items:center;cursor:pointer}
+.intro .ig{position:relative;display:grid;place-items:center}
+.intro .ring{width:170px;height:170px;border-radius:50%;border:1px solid var(--gold);
+  animation:iring 1.4s cubic-bezier(.2,.8,.2,1) both}
+.intro .ch{position:absolute;font-family:var(--serif);font-size:92px;color:var(--bone);
+  animation:ich 1.1s .15s cubic-bezier(.2,.8,.2,1) both}
+.intro .en{position:absolute;bottom:-44px;letter-spacing:.5em;font-size:11px;color:var(--gold);
+  animation:ich 1s .5s both}
+.intro.done{animation:iout .6s ease forwards}
+@keyframes iring{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes ich{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes iout{to{opacity:0;visibility:hidden}}
+html:not(.js) .intro{display:none}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:70;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.hd.on{background:rgba(11,10,9,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.hd-in{width:min(1320px,calc(100% - 48px));margin-inline:auto;display:flex;align-items:center;gap:28px;min-height:74px}
+.brand{display:flex;flex-direction:column;line-height:1.25}
+.brand b{font-family:var(--serif);font-size:23px;letter-spacing:.18em}
+.brand span{font-size:9.5px;letter-spacing:.42em;color:var(--gold)}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:13px;letter-spacing:.12em}
+.nav a{position:relative;padding:6px 0;color:var(--mut)}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--ember);
+  transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav a:hover{color:var(--bone)}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:48px;padding:0 26px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.08em;
+  border:1px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s;will-change:transform}
+.btn-fire{background:linear-gradient(135deg,var(--ember),#ff7a3c 55%,var(--ember2));color:#1a0c05;
+  box-shadow:0 8px 30px rgba(255,90,46,.35)}
+.btn-fire:hover{box-shadow:0 12px 44px rgba(255,90,46,.55)}
+.btn-ghost{border-color:var(--line);color:var(--bone)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:-6%;z-index:-3}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.06) brightness(.6);
+  animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-2.5%)}}
+.hero-shade{position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(1100px 520px at 18% 100%,rgba(255,90,46,.16),transparent 60%),
+  linear-gradient(0deg,var(--coal) 4%,rgba(11,10,9,.55) 42%,rgba(11,10,9,.25) 70%,rgba(11,10,9,.65)),
+  linear-gradient(90deg,rgba(11,10,9,.82),rgba(11,10,9,.18) 55%,rgba(11,10,9,.5))}
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero-flame{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(900px 460px at 22% 98%,rgba(255,90,46,.34),transparent 62%),
+  radial-gradient(500px 280px at 70% 100%,rgba(255,177,94,.18),transparent 70%);
+  animation:breath 4.6s ease-in-out infinite}
+@keyframes breath{0%,100%{opacity:.5}16%{opacity:.95}34%{opacity:.62}52%{opacity:1}71%{opacity:.68}87%{opacity:.9}}
+.hero h1 em{animation:emf 3.4s ease-in-out infinite}
+@keyframes emf{0%,100%{text-shadow:0 0 16px rgba(255,177,94,.2)}50%{text-shadow:0 0 46px rgba(255,90,46,.65)}}
+.spark{position:fixed;z-index:94;width:5px;height:5px;border-radius:50%;pointer-events:none;
+  background:var(--ember2);box-shadow:0 0 9px rgba(255,140,60,.95);
+  animation:sparkfly .7s cubic-bezier(.15,.6,.3,1) forwards}
+@keyframes sparkfly{to{transform:translate(var(--dx),var(--dy)) scale(.1);opacity:0}}
+.snd{min-height:40px;padding:0 16px;font-size:12px;letter-spacing:.06em}
+.snd[aria-pressed="true"]{border-color:var(--ember);color:var(--ember2);box-shadow:0 0 18px rgba(255,90,46,.25)}
+@media (max-width:700px){.snd{display:none}}
+.hero-in{position:relative;width:min(1320px,calc(100% - 48px));margin-inline:auto;padding:140px 0 92px}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font-size:12.5px;letter-spacing:.34em;margin-bottom:26px}
+.eyebrow::before{content:"";width:46px;height:1px;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,8.4vw,118px);line-height:1.18;letter-spacing:.04em;
+  text-shadow:0 4px 60px rgba(0,0,0,.5)}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(6px)}
+.js .hero h1.go .ch{animation:chin .9s cubic-bezier(.2,.85,.25,1) forwards;animation-delay:calc(.55s + var(--i)*.045s)}
+@keyframes chin{to{opacity:1;transform:none;filter:blur(0)}}
+html:not(.js) .hero h1 .ch{opacity:1;transform:none;filter:none}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--ember2);text-stroke:1.5px var(--ember2)}
+.hero p.lead{max-width:34em;color:var(--mut);font-size:clamp(15px,1.6vw,18px);margin:26px 0 38px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;
+  color:var(--mut);font-size:10px;letter-spacing:.4em}
+.scroll-cue i{width:1px;height:54px;background:linear-gradient(var(--ember2),transparent);display:block;
+  animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}
+  55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.tate{position:absolute;right:42px;bottom:120px;writing-mode:vertical-rl;font-family:var(--serif);
+  color:var(--mut);letter-spacing:.34em;font-size:13.5px;border-right:1px solid var(--line);padding-right:16px}
+
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;background:var(--soot);
+  transform:rotate(-1.1deg) scale(1.03)}
+.mq-t{display:flex;gap:64px;width:max-content;animation:mq 30s linear infinite;will-change:transform}
+.mq-t span{font-family:var(--serif);font-size:clamp(26px,3.4vw,44px);letter-spacing:.22em;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1px var(--gold);text-stroke:1px var(--gold);opacity:.8}
+.mq-t span.f{color:var(--ember);-webkit-text-stroke:0;opacity:1}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections base */
+section{position:relative}
+.sec{padding:130px 0}
+.kicker{color:var(--ember);font-size:12px;letter-spacing:.4em;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--ember)}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.6vw,58px);line-height:1.35;letter-spacing:.04em}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(34px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .95s cubic-bezier(.2,.7,.2,1),transform .95s cubic-bezier(.2,.7,.2,1);
+  transition-delay:var(--d,0s)}
+
+/* philosophy */
+.phi{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
+.phi-l{position:relative}
+.phi-l .big{position:sticky;top:18vh}
+.phi-watermark{position:absolute;z-index:-1;top:-60px;left:-30px;font-family:var(--serif);font-size:clamp(200px,30vw,420px);
+  color:transparent;-webkit-text-stroke:1px rgba(217,164,91,.16);text-stroke:1px rgba(217,164,91,.16);line-height:1;user-select:none}
+.phi-r p{color:var(--mut);font-size:16.5px;margin-bottom:30px;max-width:36em}
+.phi-r p strong{color:var(--bone);font-weight:600}
+.phi-r .q{font-family:var(--serif);color:var(--bone);font-size:clamp(19px,2.2vw,26px);line-height:2;margin:44px 0 0;
+  padding-left:24px;border-left:2px solid var(--ember)}
+
+/* horizontal course */
+.hsec{height:420vh}
+.hsec .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-content:center}
+.hs-head{width:min(1320px,calc(100% - 48px));margin:0 auto 34px}
+.hs-track{display:flex;gap:34px;padding-left:max(24px,calc((100vw - 1320px)/2));will-change:transform}
+.course{flex:0 0 min(74vw,560px);background:linear-gradient(165deg,var(--soot2),var(--soot) 70%);
+  border:1px solid var(--line);border-radius:22px;padding:42px 44px;min-height:380px;display:flex;flex-direction:column;
+  transform-style:preserve-3d;transition:border-color .3s;position:relative;overflow:hidden}
+.course::before{content:attr(data-no);position:absolute;right:18px;top:6px;font-family:var(--serif);
+  font-size:120px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(243,234,217,.1);text-stroke:1px rgba(243,234,217,.1)}
+.course:hover{border-color:rgba(255,90,46,.5)}
+.course .no{color:var(--ember);letter-spacing:.3em;font-size:12px;margin-bottom:14px}
+.course h3{font-family:var(--serif);font-size:30px;margin-bottom:6px;letter-spacing:.08em}
+.course .yomi{color:var(--gold);font-size:12px;letter-spacing:.28em;margin-bottom:20px}
+.course p{color:var(--mut);font-size:14.5px;flex:1}
+.course .tag{margin-top:22px;color:var(--ember2);font-size:12.5px;letter-spacing:.14em}
+.hs-foot{width:min(1320px,calc(100% - 48px));margin:36px auto 0;display:flex;align-items:center;gap:18px;color:var(--mut);font-size:12px}
+.dots{display:flex;gap:8px}
+.dots i{width:26px;height:2px;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--ember)}
+
+/* fire stats */
+.fire{position:relative;isolation:isolate;padding:150px 0;overflow:hidden}
+.fire .bg{position:absolute;inset:0;z-index:-2}
+.fire .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.9)}
+.fire::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,var(--coal),transparent 30% 70%,var(--coal)),
+  radial-gradient(900px 360px at 50% 110%,rgba(255,90,46,.22),transparent 65%)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:rgba(11,10,9,.72);backdrop-filter:blur(6px);padding:38px 28px;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(34px,4vw,54px);color:var(--bone);line-height:1.2}
+.stat b small{font-size:.45em;color:var(--gold);margin-left:4px}
+.stat span{color:var(--mut);font-size:12.5px;letter-spacing:.2em}
+
+/* menu */
+.menu{max-width:860px;margin-inline:auto}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:6px 28px;align-items:baseline;padding:30px 10px;position:relative}
+.mrow::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--line);
+  transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .15s}
+.mrow.in::after{transform:scaleX(1)}
+html:not(.js) .mrow::after{transform:scaleX(1)}
+.mrow:hover{background:linear-gradient(90deg,rgba(255,90,46,.06),transparent)}
+.mrow h3{font-family:var(--serif);font-size:24px;letter-spacing:.1em}
+.mrow .en{color:var(--gold);font-size:11px;letter-spacing:.3em;margin-left:14px}
+.mrow .ds{grid-column:1;color:var(--mut);font-size:13.5px}
+.mrow .pr{font-family:var(--serif);font-size:24px;color:var(--bone);transition:color .3s,text-shadow .3s}
+.mrow:hover .pr{color:var(--ember2);text-shadow:0 0 24px rgba(255,177,94,.5)}
+.mnote{color:var(--mut);font-size:12.5px;margin-top:26px;text-align:center;letter-spacing:.06em}
+
+/* shokunin */
+.shoku{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}
+.shoku-img{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.shoku-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.82);
+  transition:filter 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.shoku-img:hover img{filter:grayscale(0) brightness(.92);transform:scale(1.04)}
+.shoku-img::after{content:"色を、確かめる。";position:absolute;left:18px;bottom:16px;color:var(--bone);
+  font-size:11px;letter-spacing:.3em;opacity:.65}
+.shoku-r .q{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);line-height:2;margin:28px 0 22px;position:relative}
+.shoku-r .q::after{content:"";position:absolute;left:2px;bottom:-12px;width:140px;height:6px;
+  background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 6"><path d="M2 4 C30 1 60 5 90 3 S130 2 138 3" stroke="%23ff5a2e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>') no-repeat;
+  background-size:100% 100%}
+.shoku-r .nm{color:var(--gold);letter-spacing:.26em;font-size:13px}
+.shoku-r p.bio{color:var(--mut);font-size:14.5px;margin-top:18px;max-width:32em}
+
+/* reserve */
+.rsv{padding:170px 0;text-align:center;position:relative;overflow:hidden}
+.rsv::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 420px at 50% 60%,rgba(255,90,46,.13),transparent 70%)}
+.rings{position:relative;display:inline-grid;place-items:center;margin-bottom:34px}
+.rings i{position:absolute;border:1px solid rgba(255,122,60,.5);border-radius:50%;width:120px;height:120px;
+  animation:pulse 2.6s ease-out infinite}
+.rings i:nth-child(2){animation-delay:.85s}
+.rings i:nth-child(3){animation-delay:1.7s}
+@keyframes pulse{from{transform:scale(.6);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.rings .ch{font-family:var(--serif);font-size:54px;width:120px;height:120px;display:grid;place-items:center;
+  border:1px solid var(--gold);border-radius:50%;background:rgba(11,10,9,.6)}
+.rsv h2{margin-bottom:14px}
+.rsv .sub{color:var(--mut);margin-bottom:40px}
+.rsv .tel{font-family:var(--serif);font-size:clamp(28px,4vw,44px);letter-spacing:.1em;color:var(--bone)}
+.rsv .tel:hover{color:var(--ember2)}
+.rsv .pol{margin-top:44px;display:inline-grid;gap:6px;color:var(--mut);font-size:12.5px;letter-spacing:.08em;
+  border:1px solid var(--line);border-radius:14px;padding:18px 30px;background:rgba(22,19,16,.6)}
+.rsv .pol b{color:var(--gold);font-weight:700}
+
+/* footer */
+.ft{border-top:1px solid var(--line);padding:54px 0 110px;background:var(--soot)}
+.ft-in{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;color:var(--mut);font-size:13px}
+.ft b{font-family:var(--serif);color:var(--bone);font-size:18px;letter-spacing:.18em;display:block;margin-bottom:8px}
+.mock-flag{position:fixed;right:12px;bottom:12px;z-index:60;background:rgba(243,234,217,.92);color:#1a1206;
+  font-size:11px;font-weight:800;letter-spacing:.06em;padding:6px 12px;border-radius:999px;pointer-events:none}
+
+/* cursor */
+.cur,.cur2{position:fixed;z-index:95;pointer-events:none;border-radius:50%;left:0;top:0;display:none}
+.cur{width:8px;height:8px;background:var(--ember2);mix-blend-mode:difference}
+.cur2{width:42px;height:42px;border:1px solid rgba(255,177,94,.6);transition:transform .18s ease,opacity .3s}
+.cur2.hov{transform:scale(1.8);border-color:var(--ember)}
+@media (pointer:fine){.cur,.cur2{display:block}}
+
+@media (max-width:920px){
+  .nav{display:none}
+  .phi,.shoku{grid-template-columns:1fr;gap:44px}
+  .stats{grid-template-columns:1fr 1fr}
+  .tate{display:none}
+  .hsec{height:380vh}
+  .course{flex-basis:84vw;padding:32px 28px}
+  .sec{padding:90px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .js .rv{opacity:1;transform:none}
+  .mrow::after{transform:scaleX(1)}
+  .intro{display:none}
+  .hsec{height:auto}
+  .hsec .pin{position:static;height:auto}
+  .hs-track{overflow-x:auto;padding-bottom:20px}
+  .hero h1 .ch{opacity:1 !important;transform:none !important;filter:none !important}
+  #embers,.cur,.cur2{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<div class="progress" id="prog"></div>
+<div class="cur" id="cur"></div><div class="cur2" id="cur2"></div>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="ig"><div class="ring"></div><span class="ch serif">焔</span><span class="en">SUSHI&nbsp;HOMURA</span></div>
+</div>
+
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <a class="brand" href="#top"><b>鮨 焔</b><span>SUSHI HOMURA — KANAZAWA</span></a>
+    <nav class="nav" aria-label="主要">
+      <a href="#phi">哲学</a><a href="#course">おまかせ</a><a href="#menu">お品書き</a><a href="#shoku">職人</a><a href="#rsv">ご予約</a>
+    </nav>
+    <button class="btn btn-ghost snd" id="sndbtn" aria-pressed="false">♪ 炭の音</button>
+    <a class="btn btn-fire" data-mag href="tel:0760000009">一席を予約する</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg" data-speed="0.12"><img src="../assets/omakase-counter.png" alt="炭火の灯る夜のカウンター"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-flame" aria-hidden="true"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="hero-in" id="main">
+    <p class="eyebrow">金沢・完全予約制 ｜ 一夜、八席。</p>
+    <h1 class="serif" id="h1">炎は、<br>最後の<em>ひと仕事</em>。</h1>
+    <p class="lead">脂がほどける温度は、一瞬しかない。炭の爆ぜる音、立ちのぼる香り。
+      炙りの「その瞬間」だけを差し上げるために、この店はカウンター八席だけにしました。</p>
+    <div class="hero-cta">
+      <a class="btn btn-fire" data-mag href="#rsv">一席を予約する</a>
+      <a class="btn btn-ghost" data-mag href="#course">おまかせを見る</a>
+    </div>
+  </div>
+  <p class="tate serif">炙りの香りまで、設計する。</p>
+  <div class="scroll-cue" aria-hidden="true">SCROLL<i></i></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq" aria-hidden="true">
+  <div class="mq-t">
+    <span>炙</span><span class="f">焔</span><span>旬</span><span>SUSHI HOMURA</span><span>炭火</span><span class="f">一夜八席</span><span>極</span>
+    <span>炙</span><span class="f">焔</span><span>旬</span><span>SUSHI HOMURA</span><span>炭火</span><span class="f">一夜八席</span><span>極</span>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="sec" id="phi">
+  <div class="wrap phi">
+    <div class="phi-l">
+      <div class="big">
+        <span class="phi-watermark" aria-hidden="true">焔</span>
+        <p class="kicker rv">PHILOSOPHY</p>
+        <h2 class="rv" style="--d:.08s">火を入れる、<br>一瞬の芸。</h2>
+      </div>
+    </div>
+    <div class="phi-r">
+      <p class="rv">鮨は「生」の仕事だと言われます。けれど北陸の魚は、雪の海で脂をまとう。
+        <strong>その脂をほどく最後のひと手間</strong>こそ、炭の火だと私たちは考えています。</p>
+      <p class="rv" style="--d:.08s">のどぐろは皮目だけを十秒。寒鰤は藁の煙をひとなで。甘海老は殻を香ばしく焦がして出汁に。
+        素材ごとに炭との距離を変え、<strong>口に入る三十秒前</strong>に火を入れます。</p>
+      <p class="rv" style="--d:.16s">八席にしたのは、その三十秒を全員に揃えるためです。遅れた一貫は、お出ししません。</p>
+      <p class="q serif rv" style="--d:.22s">「焼くのではない。<br>眠っている脂を、起こすだけ。」</p>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE (horizontal) -->
+<section class="hsec" id="course">
+  <div class="pin">
+    <div class="hs-head">
+      <p class="kicker">OMAKASE — 全十六品</p>
+      <h2>夜は流れる。<br>皿は、止まらない。</h2>
+    </div>
+    <div class="hs-track" id="track">
+      <article class="course" data-no="壱">
+        <p class="no">第一章 ｜ 先付</p><h3 class="serif">蛍烏賊の沖漬け 炙り雲丹のせ</h3><p class="yomi">HOTARUIKA / UNI</p>
+        <p>富山湾の蛍烏賊を一晩。炙った雲丹の温度で香りがひらく、最初のひと口。</p>
+        <p class="tag">— 燗酒をひとくち添えて</p>
+      </article>
+      <article class="course" data-no="弐">
+        <p class="no">第二章 ｜ 椀</p><h3 class="serif">甘海老殻の焦がし出汁</h3><p class="yomi">AMAEBI DASHI</p>
+        <p>炭で焦がした殻だけで引く椀。火の香りを、まず汁でお見せします。</p>
+        <p class="tag">— ここから握りへ</p>
+      </article>
+      <article class="course" data-no="参">
+        <p class="no">第三章 ｜ 向付</p><h3 class="serif">寒鰤 藁焼き 三日熟成</h3><p class="yomi">KANBURI WARAYAKI</p>
+        <p>氷見の寒鰤を藁の炎で三秒。煙の薄衣をまとわせ、熟成の甘みを立ち上げる。</p>
+        <p class="tag">— 立山の冷酒と</p>
+      </article>
+      <article class="course" data-no="肆">
+        <p class="no">第四章 ｜ 炙り三貫</p><h3 class="serif">のどぐろ・太刀魚・喉黒蒸し</h3><p class="yomi">ABURI SANKAN</p>
+        <p>この店の心臓部。皮目十秒の炙りを、握った三十秒後までに。</p>
+        <p class="tag">— 一貫ずつ、目の前で</p>
+      </article>
+      <article class="course" data-no="伍">
+        <p class="no">第五章 ｜ 握り八貫</p><h3 class="serif">その日の北陸、八貫</h3><p class="yomi">NIGIRI HAKKAN</p>
+        <p>市場と海の顔ぶれで、毎晩入れ替わる八貫。赤酢のシャリは人肌より一度だけ熱く。</p>
+        <p class="tag">— 苦手はお申し付けを</p>
+      </article>
+      <article class="course" data-no="陸">
+        <p class="no">終章 ｜ 甘味</p><h3 class="serif">焦がし最中 ほうじ茶</h3><p class="yomi">KOGASHI MONAKA</p>
+        <p>最後も火の香りで。炙った皮の最中に、能登大納言。</p>
+        <p class="tag">— 〆て十六品 ¥18,000（税サ込）</p>
+      </article>
+    </div>
+    <div class="hs-foot"><span>DRAG THE NIGHT</span><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+</section>
+
+<!-- FIRE STATS -->
+<section class="fire">
+  <div class="bg" data-speed="0.1"><img src="../assets/sake-pairing.png" alt="炭火と酒器"></div>
+  <div class="wrap">
+    <p class="kicker rv">THE COUNTER</p>
+    <h2 class="rv" style="--d:.06s;margin-bottom:54px">数字は少なく、<br>温度は正確に。</h2>
+    <div class="stats rv" style="--d:.14s">
+      <div class="stat"><b data-count="8">0</b><span>カウンター席</span></div>
+      <div class="stat"><b data-count="2">0</b><span>一夜の部（18:00 / 20:30）</span></div>
+      <div class="stat"><b data-count="16"><small>品</small></b><span>おまかせ十六品</span></div>
+      <div class="stat"><b data-count="750"><small>℃</small></b><span>備長炭の熾火</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="sec" id="menu">
+  <div class="wrap">
+    <p class="kicker rv">MENU</p>
+    <h2 class="rv" style="--d:.06s;margin-bottom:30px">お品書き</h2>
+    <div class="menu">
+      <div class="mrow rv"><h3 class="serif">おまかせ 焔<span class="en">HOMURA</span></h3><span class="pr">¥18,000</span>
+        <p class="ds">全十六品・約二時間。炙り三貫と握り八貫を軸に、その日の北陸で。</p></div>
+      <div class="mrow rv" style="--d:.06s"><h3 class="serif">おまかせ 灯<span class="en">TOMOSHIBI</span></h3><span class="pr">¥12,000</span>
+        <p class="ds">全十二品・約九十分。二部目（20:30）のみ。はじめての方に。</p></div>
+      <div class="mrow rv" style="--d:.12s"><h3 class="serif">酒の流れ 五杯<span class="en">PAIRING</span></h3><span class="pr">¥6,000</span>
+        <p class="ds">立山・黒龍・燗を一本ずつ。炙りの章には必ず燗を合わせます。</p></div>
+      <div class="mrow rv" style="--d:.18s"><h3 class="serif">グラス・小鉢<span class="en">A LA CARTE</span></h3><span class="pr">¥1,200〜</span>
+        <p class="ds">グラス酒、追い貫（一貫¥600〜）はお気軽に。</p></div>
+    </div>
+    <p class="mnote rv">仕入れにより内容が変わります。価格は税込・サービス料込（MOCK）。</p>
+  </div>
+</section>
+
+<!-- SHOKUNIN -->
+<section class="sec" id="shoku">
+  <div class="wrap shoku">
+    <div class="shoku-img rv"><img src="../assets/sushi-workshop.png" alt="炭の前に立つ職人の手元"></div>
+    <div class="shoku-r">
+      <p class="kicker rv">SHOKUNIN</p>
+      <h2 class="rv" style="--d:.06s">火加減は、<br>耳で覚えた。</h2>
+      <p class="q serif rv" style="--d:.12s">「炭の音が変わる半瞬がある。<br>そこを逃すと、ただの焼き魚です。」</p>
+      <p class="nm rv" style="--d:.18s">店主・焔山 朔（ほむらやま さく）</p>
+      <p class="bio rv" style="--d:.24s">金沢の割烹で十二年、紀州備長炭の窯元で一年。火と魚の間合いだけを修めて、
+        二〇二六年、木倉町の路地に八席の店を開く（架空のプロフィールです）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section class="rsv" id="rsv">
+  <div class="wrap">
+    <div class="rings rv" aria-hidden="true"><i></i><i></i><i></i><span class="ch serif">予</span></div>
+    <h2 class="rv" style="--d:.06s">今夜の火は、八席ぶん。</h2>
+    <p class="sub rv" style="--d:.1s">完全予約制・一斉スタート（18:00／20:30）。お電話またはネット予約で承ります。</p>
+    <p class="rv" style="--d:.14s"><a class="tel serif" href="tel:0760000009">076-000-0009</a></p>
+    <div class="hero-cta rv" style="--d:.18s;justify-content:center;margin-top:30px">
+      <a class="btn btn-fire" data-mag href="tel:0760000009">電話で予約する</a>
+      <a class="btn btn-ghost" data-mag href="#" onclick="return false">空席を確認（デモ）</a>
+    </div>
+    <div class="pol rv" style="--d:.24s">
+      <span><b>キャンセル規定</b>　三日前まで無料／前日50%／当日100%</span>
+      <span><b>ご案内</b>　席数八・所要約二時間・全席禁煙・お子さまは中学生以上</span>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div><b>鮨 焔 — HOMURA</b>石川県金沢市木倉町0-0（MOCK）<br>水曜定休 ｜ 18:00 / 20:30 二部制</div>
+    <div>お支払い：現金・各種カード・QR<br>サービス料なし・税込表示</div>
+    <div style="opacity:.55">© SUSHI HOMURA（MOCK）<br>Powered by タマヱ ｜ Fable 5 showcase</div>
+  </div>
+</footer>
+<div class="mock-flag">MOCK / ショーケース</div>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=(s,o=document)=>o.querySelector(s), $$=(s,o=document)=>[...o.querySelectorAll(s)];
+
+/* intro */
+const intro=$('#intro');
+if(intro&&!RM){const close=()=>{intro.classList.add('done');setTimeout(()=>intro.remove(),650)};
+  setTimeout(close,1700);intro.addEventListener('click',close);}else if(intro){intro.remove()}
+
+/* split hero title */
+const h1=$('#h1');
+if(h1){const walk=n=>{[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();
+    [...c.textContent].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;f.appendChild(s)});
+    n.replaceChild(f,c);}else if(c.nodeType===1&&c.tagName!=='BR'){walk(c)}})};
+  walk(h1);$$('.ch',h1).forEach((s,i)=>s.style.setProperty('--i',i));h1.classList.add('go');}
+
+/* header + progress */
+const hd=$('#hd'),prog=$('#prog');
+const onScroll=()=>{const y=scrollY;hd.classList.toggle('on',y>40);
+  const d=document.documentElement;prog.style.width=(y/(d.scrollHeight-innerHeight)*100)+'%';};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+$$('.rv,.mrow').forEach(el=>io.observe(el));
+
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,t=+el.dataset.count,small=el.querySelector('small');const sm=small?small.outerHTML:'';
+  const t0=performance.now(),D=1300;
+  const tick=n=>{const p=Math.min(1,(n-t0)/D),v=Math.round(t*(1-Math.pow(1-p,3)));
+    el.innerHTML=v+sm;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);}),{threshold:.5});
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+/* horizontal course */
+const hsec=$('.hsec'),track=$('#track'),dots=$$('#dots i');
+if(hsec&&track&&!RM){
+  const hs=()=>{const r=hsec.getBoundingClientRect();const total=hsec.offsetHeight-innerHeight;
+    const p=Math.min(1,Math.max(0,-r.top/total));const max=track.scrollWidth-innerWidth;
+    track.style.transform=`translate3d(${-p*max}px,0,0)`;
+    const idx=Math.round(p*(dots.length-1));dots.forEach((d,i)=>d.classList.toggle('on',i===idx));};
+  addEventListener('scroll',hs,{passive:true});addEventListener('resize',hs);hs();}
+
+/* parallax */
+const pls=$$('[data-speed]');
+if(pls.length&&!RM){const pf=()=>{pls.forEach(el=>{const r=el.parentElement.getBoundingClientRect();
+  const c=r.top+r.height/2-innerHeight/2;el.style.transform=`translate3d(0,${c*-el.dataset.speed}px,0)`});
+  requestAnimationFrame(pf)};requestAnimationFrame(pf);}
+
+/* tilt cards */
+if(matchMedia('(pointer:fine)').matches&&!RM){$$('.course').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`;});
+  c.addEventListener('mouseleave',()=>c.style.transform='');});}
+
+/* magnetic buttons */
+if(matchMedia('(pointer:fine)').matches&&!RM){$$('[data-mag]').forEach(b=>{
+  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();
+    b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.3}px)`;});
+  b.addEventListener('mouseleave',()=>b.style.transform='');});}
+
+/* custom cursor */
+const cur=$('#cur'),cur2=$('#cur2');
+if(matchMedia('(pointer:fine)').matches&&!RM&&cur){let x=0,y=0,rx=0,ry=0;
+  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;
+    cur.style.transform=`translate(${x-4}px,${y-4}px)`;});
+  const lerp=()=>{rx+=(x-rx)*.14;ry+=(y-ry)*.14;
+    cur2.style.left=(rx-21)+'px';cur2.style.top=(ry-21)+'px';requestAnimationFrame(lerp)};lerp();
+  $$('a,button,[data-mag]').forEach(el=>{el.addEventListener('mouseenter',()=>cur2.classList.add('hov'));
+    el.addEventListener('mouseleave',()=>cur2.classList.remove('hov'));});}
+
+/* scroll-velocity boost（速くスクロールするほど火の粉が荒ぶる） */
+let boost=0,lastY=scrollY;
+addEventListener('scroll',()=>{boost=Math.min(3,boost+Math.abs(scrollY-lastY)/220);lastY=scrollY},{passive:true});
+
+/* click sparks（触れた場所から火花） */
+if(!RM){addEventListener('pointerdown',e=>{for(let i=0;i<11;i++){const s=document.createElement('i');s.className='spark';
+  const a=Math.random()*6.283,d=26+Math.random()*72;
+  s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+  s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',(Math.sin(a)*d-34)+'px');
+  document.body.appendChild(s);setTimeout(()=>s.remove(),760);}},{passive:true});}
+
+/* 炭の音（WebAudioで生成・オプトイン） */
+const sb=$('#sndbtn');let actx=null,sndOn=false,crT=null;
+const crackle=()=>{if(!sndOn||!actx)return;
+  const dur=.035+Math.random()*.08;
+  const buf=actx.createBuffer(1,Math.max(1,actx.sampleRate*dur|0),actx.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.4);
+  const src=actx.createBufferSource();src.buffer=buf;
+  const f=actx.createBiquadFilter();f.type='lowpass';f.frequency.value=1200+Math.random()*2200;
+  const g=actx.createGain();g.gain.value=.04+Math.random()*.11;
+  src.connect(f);f.connect(g);g.connect(actx.destination);src.start();
+  crT=setTimeout(crackle,55+Math.random()*440);};
+if(sb)sb.addEventListener('click',()=>{
+  if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}}
+  sndOn=!sndOn;sb.setAttribute('aria-pressed',sndOn);sb.textContent=sndOn?'♪ 炭の音 ON':'♪ 炭の音';
+  if(sndOn){actx.resume();crackle()}else clearTimeout(crT);});
+
+/* embers canvas */
+const cv=$('#embers');
+if(cv&&!RM){const ctx=cv.getContext('2d');let W,H,ps=[];const DPR=Math.min(2,devicePixelRatio||1);
+  const N=matchMedia('(max-width:700px)').matches?34:74;
+  const rs=()=>{W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)};
+  addEventListener('resize',rs);rs();
+  const mk=()=>({x:Math.random()*W,y:H+Math.random()*60,vx:(Math.random()-.5)*.4,
+    vy:-(.35+Math.random()*1.1),r:.6+Math.random()*2,h:16+Math.random()*26,
+    a:.25+Math.random()*.6,ph:Math.random()*6.28});
+  for(let i=0;i<N;i++){const p=mk();p.y=Math.random()*H;ps.push(p)}
+  const loop=t=>{if(document.hidden){requestAnimationFrame(loop);return}
+    ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+    ps.forEach(p=>{p.x+=(p.vx+Math.sin(t/900+p.ph)*.18)*(1+boost*.6);p.y+=p.vy*(1+boost);
+      if(p.y<-12||p.x<-12||p.x>W+12)Object.assign(p,mk());
+      const fl=.6+.4*Math.sin(t/120+p.ph);
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);
+      ctx.fillStyle=`hsla(${p.h},100%,60%,${Math.min(1,p.a*fl*(1+boost*.3))})`;
+      ctx.shadowColor=`hsla(${p.h},100%,55%,.8)`;ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0;});
+    boost*=.95;
+    requestAnimationFrame(loop)};requestAnimationFrame(loop);}
+})();
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"鮨 焔 HOMURA","servesCuisine":"Sushi",
+"telephone":"076-000-0009","priceRange":"¥¥¥¥",
+"address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"石川県","addressLocality":"金沢市","streetAddress":"木倉町0-0"},
+"acceptsReservations":true}
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!-- MOCK / T2 インバウンド体験支援：多言語メニュー＋ローマ字注文 Menu -->
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お品書き Menu｜鮨 みなと SUSHI MINATO</title>
+<meta name="description" content="鮨 みなとの多言語メニュー。寿司ネタ・コースを日本語と英語で。ローマ字＋発音つきの注文表で、はじめての方もスムーズに。English sushi menu with romaji and pronunciation.">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:title" content="お品書き Menu｜鮨 みなと SUSHI MINATO">
+<meta property="og:description" content="鮨 みなとの多言語メニュー。寿司ネタ・コースを日本語と英語で。ローマ字＋発音つきの注文表で、はじめての方もスムーズに。English sushi menu with romaji and pronunciation.">
+<meta property="og:image" content="../assets/inbound-guide.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="t-inbound">
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__name serif">鮨 みなと</span><span class="brand__tag">Sushi Minato · Kanazawa</span></a>
+    <input type="checkbox" id="navmenu" class="nav-cb" aria-hidden="true">
+    <nav class="nav">
+      <a href="index.html"><span class="i18n-ja">トップ</span><span class="i18n-en">Home</span></a>
+      <a href="first-visit.html"><span class="i18n-ja">はじめての方へ</span><span class="i18n-en">First Visit</span></a>
+      <a href="menu.html" aria-current="page"><span class="i18n-ja">お品書き</span><span class="i18n-en">Menu</span></a>
+      <a href="guide.html"><span class="i18n-ja">ご利用ガイド</span><span class="i18n-en">Guide</span></a>
+      <a href="access.html"><span class="i18n-ja">アクセス</span><span class="i18n-en">Access</span></a>
+    </nav>
+    <div class="header-actions">
+      <label for="navmenu" class="nav-toggle" aria-label="メニュー">☰</label>
+      <div class="lang-switch"><button data-l="ja" class="active" aria-pressed="true" onclick="setLang('ja')"><span>日本語</span></button><button data-l="en" aria-pressed="false" onclick="setLang('en')"><span>EN</span></button></div>
+      <a class="btn btn--gold" href="tel:0760000002">☎ <span class="i18n-ja">ご予約</span><span class="i18n-en">Reserve</span> 076-000-0002</a>
+      <a class="btn btn--book btn--sm" href="access.html#reserve"><span class="i18n-ja">ネットで予約</span><span class="i18n-en">Book online</span></a>
+    </div>
+  </div>
+</header>
+
+<section class="hero hero--sub" id="main">
+  <img class="hero__media" src="../assets/inbound-guide.png" alt="お品書き Menu">
+  <div class="hero__overlay"></div>
+  <div class="hero__inner">
+    <p class="hero__eyebrow"><span class="i18n-ja">お品書き</span><span class="i18n-en">Menu</span></p>
+    <h1 class="hero__title serif"><span class="i18n-ja">英語で読める、<br>金沢の鮨。</span><span class="i18n-en">Kanazawa sushi,<br>in English.</span></h1>
+    <p class="hero__lead"><span class="i18n-ja">コースもネタも、日本語と英語で。ローマ字＋発音つきの注文表で、指さしでも声でも注文できます。</span><span class="i18n-en">Courses and individual pieces in both languages. With romaji and pronunciation, point or speak to order.</span></p>
+  </div>
+</section>
+
+<div class="wrap"><nav class="crumbs"><a href="index.html"><span class="i18n-ja">トップ</span><span class="i18n-en">Home</span></a> ／ <span class="i18n-ja">お品書き</span><span class="i18n-en">Menu</span></nav></div>
+
+<!-- COURSES -->
+<section class="section section--sm">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow"><span class="i18n-ja">コース</span><span class="i18n-en">Courses / Sets</span></p><h2><span class="i18n-ja">迷ったら、コースが安心。</span><span class="i18n-en">Not sure? Start with a set.</span></h2><p><span class="i18n-ja">価格はすべて税込です。All prices include tax.</span><span class="i18n-en">All prices include tax.</span></p></div>
+    <div class="menu-cards">
+      <div class="menu-card menu-card--featured">
+        <img src="../assets/omakase-counter.png" alt="おまかせ握り Omakase Nigiri">
+        <div class="menu-card__body">
+          <span class="tag tag--premium">Most Popular</span>
+          <h3 class="serif">おまかせ握り 10貫 <small style="font-weight:400;color:var(--muted)">Omakase Nigiri (10 pc)</small></h3>
+          <p class="i18n-ja">大将がその日の良いネタを10貫みつくろい。説明しながらお出しします。</p>
+          <p class="i18n-en">10 chef's-choice nigiri served and explained piece by piece.</p>
+          <div class="price">4,500円</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="../assets/inbound-guide.png" alt="みなとセット Minato Set">
+        <div class="menu-card__body">
+          <span class="tag tag--normal">English Friendly</span>
+          <h3 class="serif">みなとセット <small style="font-weight:400;color:var(--muted)">Minato Set</small></h3>
+          <p class="i18n-ja">人気ネタ8貫＋細巻＋味噌汁。英語の説明カード付き。</p>
+          <p class="i18n-en">8 popular nigiri + a roll + miso soup, with an English card.</p>
+          <div class="price">3,200円</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="../assets/harbor-tourist.png" alt="ランチ握り Lunch Nigiri">
+        <div class="menu-card__body">
+          <h3 class="serif">ランチ握り <small style="font-weight:400;color:var(--muted)">Lunch Nigiri</small></h3>
+          <p class="i18n-ja">握り7貫・小鉢・茶碗蒸し付き。平日11:30–14:00。</p>
+          <p class="i18n-en">7 nigiri, a side and chawanmushi. Weekday lunch 11:30–14:00.</p>
+          <div class="price">1,800円</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NIGIRI LIST (bilingual) -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow"><span class="i18n-ja">にぎり（単品）</span><span class="i18n-en">Nigiri (à la carte)</span></p><h2><span class="i18n-ja">本日の鮨種</span><span class="i18n-en">Today's Selection</span></h2><p><span class="i18n-ja">2貫1皿の価格です。Per plate of 2 pieces.</span><span class="i18n-en">Price per plate of 2 pieces.</span></p></div>
+    <div class="menu-list">
+      <div class="menu-row"><span class="m-name">鮪 <small style="font-weight:400;color:var(--muted)">Maguro / Tuna</small></span><span class="m-price">480円</span><span class="m-desc"><span class="i18n-ja">赤身のうまみ。定番の一貫。</span><span class="i18n-en">Lean red tuna — a classic.</span></span></div>
+      <div class="menu-row"><span class="m-name">中とろ <small style="font-weight:400;color:var(--muted)">Chutoro / Medium-fatty tuna</small></span><span class="m-price">680円</span><span class="m-desc"><span class="i18n-ja">脂と赤身のバランスが絶妙。</span><span class="i18n-en">Beautifully balanced fatty tuna.</span></span></div>
+      <div class="menu-row"><span class="m-name">蛸 <small style="font-weight:400;color:var(--muted)">Tako / Octopus</small></span><span class="m-price">380円</span><span class="m-desc"><span class="i18n-ja">やわらかく煮含めた逸品。</span><span class="i18n-en">Tender, gently simmered octopus.</span></span></div>
+      <div class="menu-row"><span class="m-name">烏賊 <small style="font-weight:400;color:var(--muted)">Ika / Squid</small></span><span class="m-price">380円</span><span class="m-desc"><span class="i18n-ja">甘みととろける食感。</span><span class="i18n-en">Sweet and silky in texture.</span></span></div>
+      <div class="menu-row"><span class="m-name">甘海老 <small style="font-weight:400;color:var(--muted)">Amaebi / Sweet shrimp</small></span><span class="m-price">480円</span><span class="m-desc"><span class="i18n-ja">とろりと甘い生の海老。</span><span class="i18n-en">Raw shrimp with a melting sweetness.</span></span></div>
+      <div class="menu-row"><span class="m-name">帆立 <small style="font-weight:400;color:var(--muted)">Hotate / Scallop</small></span><span class="m-price">480円</span><span class="m-desc"><span class="i18n-ja">日本海の肉厚帆立。</span><span class="i18n-en">Thick scallop from the Sea of Japan.</span></span></div>
+      <div class="menu-row"><span class="m-name">穴子 <small style="font-weight:400;color:var(--muted)">Anago / Sea eel</small></span><span class="m-price">520円</span><span class="m-desc"><span class="i18n-ja">ふわりと炊いた煮穴子。</span><span class="i18n-en">Soft, sweet-simmered sea eel.</span></span></div>
+      <div class="menu-row"><span class="m-name">鰤 <small style="font-weight:400;color:var(--muted)">Buri / Yellowtail</small></span><span class="m-price">480円</span><span class="m-desc"><span class="i18n-ja">冬は寒鰤が格別。</span><span class="i18n-en">Especially rich winter yellowtail.</span></span></div>
+      <div class="menu-row"><span class="m-name">玉子 <small style="font-weight:400;color:var(--muted)">Tamago / Sweet omelette</small></span><span class="m-price">280円</span><span class="m-desc"><span class="i18n-ja">出汁のきいたやさしい甘さ。<span class="tag tag--option">Veg OK</span></span><span class="i18n-en">Gentle sweetness with dashi. <span class="tag tag--option">Veg OK</span></span></span></div>
+      <div class="menu-row"><span class="m-name">きゅうり巻 <small style="font-weight:400;color:var(--muted)">Kappa-maki / Cucumber roll</small></span><span class="m-price">320円</span><span class="m-desc"><span class="i18n-ja">さっぱり巻物。<span class="tag tag--option">Vegetarian</span></span><span class="i18n-en">Refreshing roll. <span class="tag tag--option">Vegetarian</span></span></span></div>
+    </div>
+    <div class="notice" style="margin-top:24px">
+      <span class="i18n-ja"><strong>アレルギー・苦手なネタは遠慮なく。</strong>　わさび抜き（Sabi-nuki）やベジタリアン向けのご相談も承ります。</span>
+      <span class="i18n-en"><strong>Tell us about allergies or dislikes.</strong>　We offer "Sabi-nuki" (no wasabi) and vegetarian-friendly options.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ROMAJI ORDER TABLE -->
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow"><span class="i18n-ja">ローマ字注文表</span><span class="i18n-en">Romaji Order Card</span></p>
+      <h2><span class="i18n-ja">指さし＆読み上げで注文できる。</span><span class="i18n-en">Point and read aloud to order.</span></h2>
+      <p><span class="i18n-ja">🔊 の発音どおりに言えば伝わります。スタッフに見せるだけでもOK。</span><span class="i18n-en">Say it like the 🔊 pronunciation, or simply show this to our staff.</span></p>
+    </div>
+    <div class="romaji-table">
+      <div class="romaji"><span class="ja">鮪</span><span><span class="ro">Maguro</span><br><span class="en">Tuna</span></span><span class="pron">🔊 ma-gu-ro</span></div>
+      <div class="romaji"><span class="ja">蛸</span><span><span class="ro">Tako</span><br><span class="en">Octopus</span></span><span class="pron">🔊 ta-ko</span></div>
+      <div class="romaji"><span class="ja">烏賊</span><span><span class="ro">Ika</span><br><span class="en">Squid</span></span><span class="pron">🔊 i-ka</span></div>
+      <div class="romaji"><span class="ja">甘海老</span><span><span class="ro">Amaebi</span><br><span class="en">Sweet shrimp</span></span><span class="pron">🔊 a-ma-e-bi</span></div>
+      <div class="romaji"><span class="ja">帆立</span><span><span class="ro">Hotate</span><br><span class="en">Scallop</span></span><span class="pron">🔊 ho-ta-te</span></div>
+      <div class="romaji"><span class="ja">穴子</span><span><span class="ro">Anago</span><br><span class="en">Sea eel</span></span><span class="pron">🔊 a-na-go</span></div>
+      <div class="romaji"><span class="ja">鰤</span><span><span class="ro">Buri</span><br><span class="en">Yellowtail</span></span><span class="pron">🔊 bu-ri</span></div>
+      <div class="romaji"><span class="ja">玉子</span><span><span class="ro">Tamago</span><br><span class="en">Sweet omelette</span></span><span class="pron">🔊 ta-ma-go</span></div>
+    </div>
+    <div style="text-align:center;margin-top:30px"><a class="btn btn--primary btn--lg" href="guide.html"><span class="i18n-ja">便利なフレーズも見る</span><span class="i18n-en">See useful phrases</span></a></div>
+  </div>
+</section>
+
+<!-- DRINKS -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow"><span class="i18n-ja">お飲みもの</span><span class="i18n-en">Drinks</span></p><h2><span class="i18n-ja">地酒とソフトドリンク</span><span class="i18n-en">Local Sake &amp; Soft Drinks</span></h2></div>
+    <div class="menu-list">
+      <div class="menu-row"><span class="m-name">石川の地酒（一合） <small style="font-weight:400;color:var(--muted)">Local Sake (180ml)</small></span><span class="m-price">700円〜</span><span class="m-desc"><span class="i18n-ja">能登・加賀の蔵元から日替わりで。</span><span class="i18n-en">Daily rotation from Noto &amp; Kaga breweries.</span></span></div>
+      <div class="menu-row"><span class="m-name">生ビール <small style="font-weight:400;color:var(--muted)">Draft Beer</small></span><span class="m-price">650円</span><span class="m-desc"><span class="i18n-ja">よく冷えた一杯を。</span><span class="i18n-en">Served well chilled.</span></span></div>
+      <div class="menu-row"><span class="m-name">緑茶・ほうじ茶 <small style="font-weight:400;color:var(--muted)">Green / Roasted Tea</small></span><span class="m-price">無料 Free</span><span class="m-desc"><span class="i18n-ja">おかわり自由です。<span class="tag tag--option">Free refill</span></span><span class="i18n-en">Free refills. <span class="tag tag--option">Free refill</span></span></span></div>
+      <div class="menu-row"><span class="m-name">ノンアルコール各種 <small style="font-weight:400;color:var(--muted)">Soft Drinks</small></span><span class="m-price">400円</span><span class="m-desc"><span class="i18n-ja">ジュース・ウーロン茶など。</span><span class="i18n-en">Juice, oolong tea and more.</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <div class="wrap">
+    <h2 class="serif"><span class="i18n-ja">気になるネタは、ありましたか？</span><span class="i18n-en">Found something you like?</span></h2>
+    <p><span class="i18n-ja">ご予約はお電話で。席をご用意してお待ちしています。</span><span class="i18n-en">Reserve by phone. We will have a seat ready for you.</span></p>
+    <div class="hero__cta"><a class="btn btn--gold btn--lg" href="tel:0760000002">☎ 076-000-0002</a><a class="btn btn--book btn--lg" href="access.html#reserve"><span class="i18n-ja">ネットで予約（24時間）</span><span class="i18n-en">Book online (24h)</span></a><a class="btn btn--ghost btn--lg" href="guide.html" style="color:#fff8ec"><span class="i18n-ja">ご利用ガイドへ</span><span class="i18n-en">Go to Guide</span></a></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong>鮨 みなと / SUSHI MINATO</strong>　<span class="i18n-ja">石川県金沢市港町2-4-6</span><span class="i18n-en">2-4-6 Minatomachi, Kanazawa</span>／076-000-0002</div>
+    <div>
+      <a href="index.html"><span class="i18n-ja">トップ</span><span class="i18n-en">Home</span></a> /
+      <a href="first-visit.html"><span class="i18n-ja">はじめての方へ</span><span class="i18n-en">First Visit</span></a> /
+      <a href="menu.html"><span class="i18n-ja">お品書き</span><span class="i18n-en">Menu</span></a> /
+      <a href="guide.html"><span class="i18n-ja">ガイド</span><span class="i18n-en">Guide</span></a> /
+      <a href="access.html"><span class="i18n-ja">アクセス</span><span class="i18n-en">Access</span></a>
+    </div>
+    <div style="opacity:.6">© 鮨 みなと SUSHI MINATO（MOCK） ｜ Powered by タマヱ</div>
+  </div>
+</footer>
+
+<div class="reserve-bar">
+  <div class="rb-tel">076-000-0002<span>11:30–14:00 / 17:00–21:00・<span class="i18n-ja">火曜定休</span><span class="i18n-en">Closed Tue</span></span></div>
+  <a class="btn btn--gold btn--sm" href="tel:0760000002"><span class="i18n-ja">電話で予約</span><span class="i18n-en">Call to Reserve</span></a>
+  <a class="btn btn--book btn--sm" href="access.html#reserve"><span class="i18n-ja">ネットで予約</span><span class="i18n-en">Book online</span></a>
+</div>
+<div class="mock-flag">MOCK / サンプル</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"index.html"},{"@type":"ListItem","position":2,"name":"お品書き","item":"menu.html"}]}
+</script>
+<script>function setLang(l){document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;document.querySelectorAll('.lang-switch button').forEach(b=>{var on=b.dataset.l===l;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);});}setLang('ja');</script>
+</body>
+</html>
